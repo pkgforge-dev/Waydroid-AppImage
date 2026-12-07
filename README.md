@@ -23,7 +23,14 @@
 
 AppImage made using [quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/useful-tools/quick-sharun.sh), which makes it extremely easy to turn any binary into a portable package reliably without using containers or similar tricks. 
 
-**This AppImage bundles everything and it should work on any Linux distro, including old and musl-based ones.**
+**This AppImage bundles all userspace dependencies, but Waydroid still needs the host kernel and system bus:**
+
+* A kernel with binder support (`rust_binder` or `binder_linux`, mainline has the former since 6.18). The AppImage does not check for it.
+* A system dbus. The AppImage installs one policy file, `/etc/dbus-1/system.d/id.waydro.Container.conf`, after asking for permission. Nothing is written to `/usr` and polkit is not needed.
+* Elevated rights to start the container: `pkexec`, `lxqt-sudo`, `run0`, or `sudo`/`doas` when launched from a terminal. Do not run the AppImage itself as root.
+* If you installed waydroid with your package manager, don't use this AppImage at the same time.
+
+FUSE is always disabled for this AppImage (the container is started as root, which cannot access the user's FUSE mount), so it extracts itself on each launch.
 
 This AppImage doesn't require FUSE to run at all, thanks to the [uruntime](https://github.com/VHSgunzo/uruntime).
 
