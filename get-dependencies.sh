@@ -8,6 +8,12 @@ echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
 pacman -Syu --noconfirm waydroid python-pyclip
 
+echo "Patching waydroid..."
+echo "---------------------------------------------------------------"
+# lxc needs a real directory to mount the rootfs on, the default
+# /usr/lib/lxc/rootfs does not exist on every distro
+patch -p1 -d / < ./patches/lxc-real-rootfs-mount.patch
+
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
