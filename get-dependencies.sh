@@ -13,6 +13,8 @@ echo "---------------------------------------------------------------"
 # lxc needs a real directory to mount the rootfs on, the default
 # /usr/lib/lxc/rootfs does not exist on every distro
 patch -p1 -d / < ./patches/lxc-real-rootfs-mount.patch
+# 'waydroid status' cannot tell if the container service is running
+patch -p1 -d / < ./patches/status-container-service.patch
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
