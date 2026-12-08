@@ -60,11 +60,15 @@ _start_12to11() {
 	esac
 }
 
-# 'waydroid status' only prints the 'Container:' line while a session exists,
-# before that it prints only 'Session: STOPPED', even if the container service is up.
+# 'waydroid status' only prints the 'Container:' line while a session exists, before
+# that it prints only 'Session: STOPPED', even if the container service is up.
+# The 'Container service:' line comes from patches/status-container-service.patch
 # https://github.com/pkgforge-dev/Anylinux-AppImages/issues/421#issuecomment-4152351819
 _is_container_service_running() {
-	"$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid-container-service-running.py 2>/dev/null
+	case "$(waydroid status 2>/dev/null)" in
+		*"Container service:"[[:space:]]RUNNING*) return 0 ;;
+		*) return 1 ;;
+	esac
 }
 
 _is_session_running() {
