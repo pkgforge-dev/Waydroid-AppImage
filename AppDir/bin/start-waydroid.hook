@@ -100,7 +100,13 @@ _wait_for() {
 # SELinux in enforcing mode (Fedora) denies the Android service managers
 # the binder 'set_context_mgr' permission, Waydroid never finishes booting
 _disable_selinux_waydroid() {
-	if [ "$(cat /sys/fs/selinux/enforce 2>/dev/null)" != 1 ]; then
+	if [ ! -r /sys/fs/selinux/enforce ]; then
+		return 0
+	fi
+	_selinux_enforce=""
+	# read returns 1 when the file has no trailing newline, the value is still set
+	read -r _selinux_enforce < /sys/fs/selinux/enforce || :
+	if [ "$_selinux_enforce" != 1 ]; then
 		return 0
 	fi
 
