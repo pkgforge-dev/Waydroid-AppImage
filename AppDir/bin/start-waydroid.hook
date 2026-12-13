@@ -176,7 +176,7 @@ else
 
 	if [ -z "$1" ]; then
 		if [ ! -d /var/lib/waydroid/images ]; then
-			_sudo_waydroid "$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init --client
+			"$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init --client
 		fi
 		_start_waydroid
 		set -- show-full-ui
