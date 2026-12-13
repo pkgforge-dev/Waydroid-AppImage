@@ -29,6 +29,7 @@ quick-sharun \
 	/usr/bin/lxc-*            \
 	/usr/lib/lxc              \
 	/etc/lxc                  \
+	/etc/xdg/menus/applications-merged \
 	/usr/lib/libgtk-3.so*     \
 	/usr/lib/libgbinder.so*   \
 	/usr/lib/libglibutil.so*  \
