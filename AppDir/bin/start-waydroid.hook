@@ -176,13 +176,6 @@ else
 
 	if [ -z "$1" ]; then
 		if [ ! -d /var/lib/waydroid/images ]; then
-			if ! notify -dq "$(cat <<-EOF2
-			We need to download and install waydroid images, this will take a while
-			You might want run the application from the terminal to monitor progress
-			EOF2
-			)"; then
-				exit 1
-			fi
 			_sudo_waydroid "$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init --client
 		fi
 		_start_waydroid
