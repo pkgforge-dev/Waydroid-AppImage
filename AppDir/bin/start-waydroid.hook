@@ -46,6 +46,29 @@ _install_dbus_conf_waydroid() {
 	"
 }
 
+_install_desktop_directory_waydroid() {
+	directory_src=$APPDIR/share/desktop-directories/waydroid.directory
+	directory_dst=$HOME/.local/share/desktop-directories/waydroid.directory
+
+	if cmp -s "$directory_src" "$directory_dst"; then
+		return 0
+	fi
+
+	if ! notify -dq "$(cat <<-EOF2
+	We need to install one desktop directory file for this application to work:
+
+	* $directory_dst
+
+	It provides the Waydroid desktop menu category.
+	EOF2
+	)"; then
+		return 1
+	fi
+
+	mkdir -p "$(dirname "$directory_dst")"
+	cp -v "$directory_src" "$directory_dst"
+}
+
 _start_12to11() {
 	case "$XDG_SESSION_TYPE" in
 		wayland|WAYLAND|Wayland)
@@ -172,6 +195,11 @@ else
 	if ! _install_dbus_conf_waydroid; then
 		err_msg "dbus policy for waydroid not installed, container will not start"
 	fi
+
+	if ! _install_desktop_directory_waydroid; then
+		err_msg "desktop directory file not installed"
+	fi
+
 	_start_12to11
 
 	if [ -z "$1" ]; then

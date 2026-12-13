@@ -9,6 +9,9 @@ export OUTPATH=./dist
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
 export DESKTOP=/usr/share/applications/Waydroid.desktop
+
+export STARTUPWMCLASS=Waydroid
+
 export DEPLOY_PYTHON=1
 
 # Deploy dependencies
@@ -30,6 +33,7 @@ quick-sharun \
 	/usr/lib/libgbinder.so*   \
 	/usr/lib/libglibutil.so*  \
 	/usr/share/dbus-1         \
+	/usr/share/desktop-directories \
 	/usr/bin/zenity
 # only the system bus policy is needed, the dbus activation file points to /usr/bin/waydroid
 # and the polkit action is only used by the remote init, which we never use
