@@ -183,7 +183,7 @@ else
 			)"; then
 				exit 1
 			fi
-			_sudo_waydroid "$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init
+			_sudo_waydroid "$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init --client
 		fi
 		_start_waydroid
 		set -- show-full-ui
