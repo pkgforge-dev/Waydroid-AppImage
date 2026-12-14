@@ -50,7 +50,7 @@ _install_desktop_files_waydroid() {
 	directory_src=$APPDIR/share/desktop-directories/waydroid.directory
 	directory_dst=$DATADIR/desktop-directories/waydroid.directory
 	menu_src=$APPDIR/etc/xdg/menus/applications-merged/waydroid.menu
-	menu_dst=$HOME/.config/menus/applications-merged/waydroid.menu
+	menu_dst=$CONFIGDIR/menus/applications-merged/waydroid.menu
 
 	if cmp -s "$directory_src" "$directory_dst" &&
 		cmp -s "$menu_src" "$menu_dst"; then
