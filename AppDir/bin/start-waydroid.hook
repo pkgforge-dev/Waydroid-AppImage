@@ -48,9 +48,9 @@ _install_dbus_conf_waydroid() {
 
 _install_desktop_files_waydroid() {
 	directory_src=$APPDIR/share/desktop-directories/waydroid.directory
-	directory_dst=$HOME/.local/share/desktop-directories/waydroid.directory
+	directory_dst=$DATADIR/desktop-directories/waydroid.directory
 	menu_src=$APPDIR/etc/xdg/menus/applications-merged/waydroid.menu
-	menu_dst=$HOME/.config/menus/applications-merged/waydroid.menu
+	menu_dst=$DATADIR/menus/applications-merged/waydroid.menu
 
 	if cmp -s "$directory_src" "$directory_dst" &&
 		cmp -s "$menu_src" "$menu_dst"; then
@@ -69,7 +69,7 @@ _install_desktop_files_waydroid() {
 		return 1
 	fi
 
-	mkdir -p "$(dirname "$directory_dst")" "$(dirname "$menu_dst")"
+	mkdir -p "${directory_dst%/*}" "${menu_dst%/*}"
 	cp -v "$directory_src" "$directory_dst"
 	cp -v "$menu_src" "$menu_dst"
 }
