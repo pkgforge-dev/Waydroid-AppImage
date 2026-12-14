@@ -46,6 +46,34 @@ _install_dbus_conf_waydroid() {
 	"
 }
 
+_install_desktop_files_waydroid() {
+	directory_src=$APPDIR/share/desktop-directories/waydroid.directory
+	directory_dst=$DATADIR/desktop-directories/waydroid.directory
+	menu_src=$APPDIR/etc/xdg/menus/applications-merged/waydroid.menu
+	menu_dst=$CONFIGDIR/menus/applications-merged/waydroid.menu
+
+	if cmp -s "$directory_src" "$directory_dst" &&
+		cmp -s "$menu_src" "$menu_dst"; then
+		return 0
+	fi
+
+	if ! notify -dq "$(cat <<-EOF2
+	We need to install desktop category files for this application to work:
+
+	* $directory_dst
+	* $menu_dst
+
+	They provide the Waydroid desktop menu integration.
+	EOF2
+	)"; then
+		return 1
+	fi
+
+	mkdir -p "${directory_dst%/*}" "${menu_dst%/*}"
+	cp -v "$directory_src" "$directory_dst"
+	cp -v "$menu_src" "$menu_dst"
+}
+
 _start_12to11() {
 	case "$XDG_SESSION_TYPE" in
 		wayland|WAYLAND|Wayland)
@@ -172,18 +200,16 @@ else
 	if ! _install_dbus_conf_waydroid; then
 		err_msg "dbus policy for waydroid not installed, container will not start"
 	fi
+
+	if ! _install_desktop_files_waydroid; then
+		err_msg "desktop integration files not installed"
+	fi
+
 	_start_12to11
 
 	if [ -z "$1" ]; then
 		if [ ! -d /var/lib/waydroid/images ]; then
-			if ! notify -dq "$(cat <<-EOF2
-			We need to download and install waydroid images, this will take a while
-			You might want run the application from the terminal to monitor progress
-			EOF2
-			)"; then
-				exit 1
-			fi
-			_sudo_waydroid "$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init
+			"$APPDIR"/bin/python3 "$APPDIR"/bin/waydroid init --client
 		fi
 		_start_waydroid
 		set -- show-full-ui

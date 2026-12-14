@@ -26,10 +26,12 @@ quick-sharun \
 	/usr/bin/lxc-*            \
 	/usr/lib/lxc              \
 	/etc/lxc                  \
+	/etc/xdg/menus/applications-merged \
 	/usr/lib/libgtk-3.so*     \
 	/usr/lib/libgbinder.so*   \
 	/usr/lib/libglibutil.so*  \
 	/usr/share/dbus-1         \
+	/usr/share/desktop-directories \
 	/usr/bin/zenity
 # only the system bus policy is needed, the dbus activation file points to /usr/bin/waydroid
 # and the polkit action is only used by the remote init, which we never use
